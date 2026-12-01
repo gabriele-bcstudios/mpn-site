@@ -348,7 +348,7 @@
       if (q && LANGS.includes(q.toLowerCase())) return q.toLowerCase();
     } catch (e) { /* ignore */ }
     try {
-      const saved = localStorage.getItem(STORE);
+      const saved = window.mpnStore ? window.mpnStore.get(STORE, 'preferences') : null;
       if (saved && LANGS.includes(saved)) return saved;
     } catch (e) { /* storage blocked: fine */ }
     const prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
@@ -358,7 +358,7 @@
     }
     return 'en';
   };
-  const remember = (l) => { try { localStorage.setItem(STORE, l); } catch (e) { /* ignore */ } };
+  const remember = (l) => { if (window.mpnStore) window.mpnStore.set(STORE, l, 'preferences'); };
 
   /* ----------------------------------------------------------------- render */
   const applyText = () => {

@@ -1799,3 +1799,6 @@ a.lang-card-soon:hover{ transform: translateY(-6px); box-shadow: 0 26px 50px rgb
 .ps-std{ font-size: 14px; color: var(--muted); margin: -4px 0 14px; }
 .offer-btn{ margin-top: 12px; }
 .pilot-std-line{ font-size: 13px; font-weight: 600; opacity: .75; margin: -2px 0 10px; }
+
+/* legal: model cancellation form */
+.legal-content .legal-form{ background: var(--surface); border-left: 4px solid var(--blue); border-radius: 0 16px 16px 0; padding: 18px 22px; line-height: 1.9; margin: 0 0 20px; color: var(--ink); }

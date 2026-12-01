@@ -537,7 +537,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* "Where next?" cards before the closing call-to-action */
     const cta = document.getElementById('cta');
-    const img = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=700&h=460&q=80`;
+    const img = (id) => `assets/img/stock/${id}-w700-h460.jpg`;
     const studentCards = [
       ['students.html', 'Explore lessons', 'See how every lesson works and what is included.', '1758612214848-04e700d192ce'],
       ['pricing.html', 'See plans & prices', 'Compare Freestyle plans for Italian and Spanish.', '1590769398823-a62d7ecc25e6'],
@@ -639,14 +639,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   })();
 
-  /* ---------- Newsletter popup: shown once per visitor -------------------- */
-  (function initNewsletterPopup(){
+  /* ---------- Newsletter popup: shown once per visitor, after the privacy choice ---------- */
+  function initNewsletterPopup(){
     const STORAGE_KEY = 'mpnNewsletterSeen';
-    let seen = false;
-    try { seen = localStorage.getItem(STORAGE_KEY) === '1'; } catch(e){ seen = false; }
+    const seen = window.mpnStore ? window.mpnStore.get(STORAGE_KEY, 'preferences') === '1' : false;
     if (seen || !(MPN_KIT.newsletterFormId || MPN_KIT.launchFormId) || document.getElementById('countdown') || document.body.hasAttribute('data-no-popup')) return;
 
-    const markSeen = () => { try { localStorage.setItem(STORAGE_KEY, '1'); } catch(e){} };
+    const markSeen = () => { if (window.mpnStore) window.mpnStore.set(STORAGE_KEY, '1', 'preferences'); };
 
     const overlay = document.createElement('div');
     overlay.className = 'newsletter-popup-overlay';
@@ -656,7 +655,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
         </button>
         <div class="newsletter-popup-img">
-          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=500&q=80" alt="Learners enjoying a language lesson" referrerpolicy="no-referrer">
+          <img src="assets/img/stock/1522202176988-66273c2fd55f-w500.jpg" alt="Learners enjoying a language lesson" referrerpolicy="no-referrer">
         </div>
         <div class="newsletter-popup-body">
           <span class="badge">Newsletter</span>
@@ -697,6 +696,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     setTimeout(() => overlay.classList.add('open'), 1200);
-  })();
+  }
+  // never stack the pop-up on top of the privacy banner: wait for the visitor's choice
+  if (window.mpnConsent && !window.mpnConsent.decided()){
+    document.addEventListener('mpn:consent', function once(){ document.removeEventListener('mpn:consent', once); initNewsletterPopup(); });
+  } else {
+    initNewsletterPopup();
+  }
 
 });
