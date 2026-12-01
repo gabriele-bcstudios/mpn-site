@@ -1,0 +1,14 @@
+{
+  "name": "mpn-site",
+  "private": true,
+  "description": "MPN — Making People Native: static website, blog build and CMS",
+  "scripts": {
+    "build": "node tools/build.mjs"
+  },
+  "dependencies": {
+    "marked": "18.2.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

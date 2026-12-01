@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/logo/mpn-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://use.typekit.net/tyk2elt.css">
 <link rel="stylesheet" href="css/style.css?v=21">
-<link rel="stylesheet" href="css/pages.css?v=76">
+<link rel="stylesheet" href="css/pages.css?v=78">
 <link rel="stylesheet" href="css/landing.css?v=7">
 </head>
 <body class="lp" data-no-popup data-format="one">
@@ -91,14 +91,15 @@
         <button type="button" role="radio" aria-checked="false" data-format="group" data-i18n="pk.group">Group</button>
       </div>
       <p class="lp-fnote" id="lpFormatNote" aria-live="polite"></p>
+      <p class="pilot-banner" id="lpPilot" hidden></p>
 
       <div class="lp-plans" id="lpPlans"></div>
       <div class="lp-dots" id="lpDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
       <noscript><p class="lp-fnote">Please enable JavaScript to see the packages, or visit our <a href="pricing.html">pricing page</a>.</p></noscript>
 
       <div class="lp-offers">
-        <div class="lp-offer"><b id="lpTrialPrice">£19.99</b><div><strong data-i18n="pk.trialT">First trial lesson</strong><p data-i18n="pk.trialP">40 minutes, one-to-one, with a quick assessment of your level and a short note on your recommended path.</p></div></div>
-        <div class="lp-offer"><b id="lpSinglePrice">£34.99</b><div><strong data-i18n="pk.singleT">Single lesson</strong><p data-i18n="pk.singleP">60 minutes, one-to-one, no package needed.</p></div></div>
+        <div class="lp-offer"><b id="lpTrialPrice">£19.99</b><div><strong data-i18n="pk.trialT">First trial lesson</strong><p data-i18n="pk.trialP">40 minutes, one-to-one, with a quick assessment of your level and a short note on your recommended path.</p><a href="choose-plan.html?plan=trial" class="btn btn-primary btn-sm lp-offer-btn" data-i18n="pk.trialCta">Book your trial lesson</a></div></div>
+        <div class="lp-offer"><b id="lpSinglePrice">£34.99</b><div><strong data-i18n="pk.singleT">Single lesson</strong><p data-i18n="pk.singleP">60 minutes, one-to-one, no package needed.</p><a href="choose-plan.html?plan=single" class="btn btn-primary btn-sm lp-offer-btn" data-i18n="pk.singleCta">Book a single lesson</a></div></div>
       </div>
       <p class="lp-pnote" data-i18n="pk.note">Prices in British pounds (GBP). Total = number of lessons × price per lesson. Group lessons are only available in packages. Unused tokens stay valid for 30 days after your plan ends.</p>
     </div>
@@ -179,7 +180,8 @@
 <!-- Sticky call-to-action on phones -->
 <div class="lp-sticky" id="lpSticky"><a href="#packages" class="btn btn-primary" data-i18n="nav.cta">Discover packages</a></div>
 
-<script src="js/script.js?v=98"></script>
+<script src="js/site-settings.js?v=1"></script>
+<script src="js/script.js?v=99"></script>
 <script src="js/landing.js?v=5"></script>
 </body>
 </html>

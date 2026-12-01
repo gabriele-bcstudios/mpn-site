@@ -1280,7 +1280,7 @@ section.container{ padding-left: 40px; padding-right: 40px; }
 .avatar-stack img:first-child{ margin-left: 0; }
 
 /* facts bar */
-.facts-bar{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0 !important; margin: 0 auto 70px; width: calc(100% - 80px); background: var(--blue-soft); border-radius: 28px; max-width: calc(var(--container) - 80px); }
+.facts-bar{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding: 0 !important; margin: 0 auto 70px; width: calc(100% - 80px); background: var(--blue-soft); border-radius: 28px; max-width: calc(var(--container) - 80px); }
 .fact{ display: flex; align-items: center; gap: 14px; padding: 26px 28px; }
 .fact + .fact{ border-left: 1px solid rgba(61,56,245,.14); }
 .fact svg{ width: 34px; height: 34px; color: var(--blue); flex-shrink: 0; }
@@ -1792,3 +1792,10 @@ a.lang-card-soon:hover{ transform: translateY(-6px); box-shadow: 0 26px 50px rgb
 .step-media-link{ display: block; cursor: pointer; border-radius: 22px; transition: transform .25s ease; }
 .step-media-link:hover{ transform: translateY(-4px); }
 .step-media-link:focus-visible{ outline: 3px solid var(--white); outline-offset: 6px; }
+
+/* ---- Pilot price (switched on from the admin panel) ---- */
+.pilot-banner{ max-width: 760px; margin: 26px auto 0; padding: 14px 22px; border-radius: 18px; background: #fff3c4; color: #5c4300; font-weight: 600; font-size: 15px; text-align: center; }
+.pilot-std{ display: block; font-style: normal; font-size: 13px; font-weight: 600; opacity: .75; margin-top: 4px; }
+.ps-std{ font-size: 14px; color: var(--muted); margin: -4px 0 14px; }
+.offer-btn{ margin-top: 12px; }
+.pilot-std-line{ font-size: 13px; font-weight: 600; opacity: .75; margin: -2px 0 10px; }

@@ -6,12 +6,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src 'self' https://use.typekit.net https://p.typekit.net data:; img-src 'self' data: https://images.unsplash.com https://p.typekit.net; connect-src 'self' https://app.kit.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<title>Pricing | MPN — Making People Native</title>
-<meta name="description" content="Flexible lessons, simple pricing. Choose one-to-one or group lessons and select a START, PROGRESS or MASTERY package.">
+<title>Italian &amp; Spanish Lesson Prices and Packages | MPN</title>
+<meta name="description" content="Clear prices for online Italian and Spanish lessons: START, PROGRESS and MASTERY packages, one-to-one or group, a £19.99 trial and single lessons.">
 <link rel="icon" href="assets/logo/mpn-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://use.typekit.net/tyk2elt.css">
 <link rel="stylesheet" href="css/style.css?v=21">
-<link rel="stylesheet" href="css/pages.css?v=76">
+<link rel="stylesheet" href="css/pages.css?v=78">
 </head>
 <body>
 
@@ -81,11 +81,12 @@
       <button data-mode="group">Group</button>
     </div>
 
+    <p class="pilot-banner" data-pilot-banner hidden></p>
     <div class="pricing-cards" id="pricingCards" data-mode="one" style="margin-top:56px;">
       <div class="price-card">
         <p class="plan-lang">Freestyle · Italian / Spanish</p>
         <h3 class="plan-name">START</h3>
-        <p class="plan-price"><span class="p-one">£29.99</span><span class="p-group">£24.99</span><small> / lesson<span class="p-group"> per student</span></small></p>
+        <p class="plan-price"><span class="p-one" data-price="2999">£29.99</span><span class="p-group" data-price="2499">£24.99</span><small> / lesson<span class="p-group"> per student</span></small></p>
         <p class="plan-tag">A first structured learning path</p>
         <div class="plan-options">
           <p class="po-title">Two options in this package</p>
@@ -105,7 +106,7 @@
         <span class="price-badge">Most popular</span>
         <p class="plan-lang">Freestyle · Italian / Spanish</p>
         <h3 class="plan-name">PROGRESS</h3>
-        <p class="plan-price"><span class="p-one">£27.99</span><span class="p-group">£22.99</span><small> / lesson<span class="p-group"> per student</span></small></p>
+        <p class="plan-price"><span class="p-one" data-price="2799">£27.99</span><span class="p-group" data-price="2299">£22.99</span><small> / lesson<span class="p-group"> per student</span></small></p>
         <p class="plan-tag">For consistency and measurable progress</p>
         <div class="plan-options">
           <p class="po-title">Two options in this package</p>
@@ -124,7 +125,7 @@
       <div class="price-card">
         <p class="plan-lang">Freestyle · Italian / Spanish</p>
         <h3 class="plan-name">MASTERY</h3>
-        <p class="plan-price"><span class="p-one">£24.99</span><span class="p-group">£19.99</span><small> / lesson<span class="p-group"> per student</span></small></p>
+        <p class="plan-price"><span class="p-one" data-price="2499">£24.99</span><span class="p-group" data-price="1999">£19.99</span><small> / lesson<span class="p-group"> per student</span></small></p>
         <p class="plan-tag">For long-term goals and maximum continuity</p>
         <div class="plan-options">
           <p class="po-title">Two options in this package</p>
@@ -142,8 +143,8 @@
     </div>
 
     <div class="plan-note mini-offers">
-      <div class="offer-card n-one"><span class="offer-price">£19.99</span><div><strong>First trial lesson</strong><p>A reduced first lesson so you can experience your tutor and the MPN method before choosing a package.</p></div></div>
-      <div class="offer-card n-one"><span class="offer-price">£34.99</span><div><strong>Single 1-to-1 lesson</strong><p>Our standard pay-as-you-go price, with no package required.</p></div></div>
+      <div class="offer-card n-one"><span class="offer-price">£19.99</span><div><strong>First trial lesson</strong><p>A reduced first lesson so you can experience your tutor and the MPN method before choosing a package.</p><a href="choose-plan.html?plan=trial" class="btn btn-primary btn-sm offer-btn">Book your trial lesson</a></div></div>
+      <div class="offer-card n-one"><span class="offer-price" data-price="3499">£34.99</span><div><strong>Single 1-to-1 lesson</strong><p>Our standard pay-as-you-go price, with no package required.</p><a href="choose-plan.html?plan=single" class="btn btn-primary btn-sm offer-btn">Book a single lesson</a></div></div>
       <div class="offer-card offer-wide n-group"><span class="offer-price">Packages only</span><div><strong>Group lessons</strong><p>Group lessons are available through packages only. Prices are shown per student, per lesson.</p></div></div>
     </div>
 
@@ -277,7 +278,7 @@
             <li><a href="how-to-start.html">How it works</a></li>
             <li><a href="pricing.html">Pricing</a></li>
             <li><a href="contacts.html#faq">How tokens work</a></li>
-            <li><a href="students.html#find-tutor">Find a tutor</a></li>
+            <li><a href="students.html#find-tutor">Find your ideal tutor</a></li>
             <li><a href="freestyle.html">Freestyle lessons</a></li>
             <li><a href="gcse.html">GCSE lessons</a></li>
             <li><a href="a-level.html">A-level lessons</a></li>
@@ -301,6 +302,7 @@
             <li><a href="about-us.html">About us</a></li>
             <li><a href="contacts.html">Contact us</a></li>
             <li><a href="our-values.html">Our values</a></li>
+            <li><a href="blog/">Blog</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -325,6 +327,7 @@
   </div>
 </footer>
 
-<script src="js/script.js?v=98"></script>
+<script src="js/site-settings.js?v=1"></script>
+<script src="js/script.js?v=99"></script>
 </body>
 </html>

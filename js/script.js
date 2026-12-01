@@ -4,20 +4,34 @@
 // ============================================================================
 
 // ---- Single place for the outside services ---------------------------------
-// Where "Log in / Sign up" send people once the platform is live.
+// Where "Log in / Sign up" (and the tutor-matching button) send people on the platform.
 const MPN_PLATFORM = {
   login: 'https://platform.mpn-agency.com/sign-in',
-  signup: 'https://platform.mpn-agency.com/sign-up'
+  signup: 'https://platform.mpn-agency.com/sign-up',
+  match: 'https://platform.mpn-agency.com/sign-up'      // tutor matching starts right after sign-up
 };
-// Platform launch: 2 November 2026, 00:00 UK time (GMT). Before that, every Log in /
-// Sign up button opens launch.html (countdown + email list). Afterwards they go to the platform.
-// Base URL of the booking API. Empty = same site (the Node server in /server serves both).
+// Base URL of the contact API. Empty = same site (the Node server in /server serves both).
 const MPN_API = '';
 const MPN_LAUNCH = Date.parse('2026-11-02T00:00:00Z');
-// Platform is live: Log in / Sign up go to platform.mpn-agency.com.
+// true = Log in / Sign up go to the platform; false = they stay on launch.html (countdown + email list).
 const MPN_PLATFORM_READY = true;
 const mpnOpen = () => MPN_PLATFORM_READY && Date.now() >= MPN_LAUNCH;
 const mpnPlatformUrl = (kind) => (mpnOpen() ? MPN_PLATFORM[kind] : 'launch.html');
+
+// ---- Site settings: edited in the admin panel (content/settings.json → js/site-settings.js) ----
+const MPN_SETTINGS = window.MPN_SETTINGS || {};
+// Pilot price: overrides the price shown per person, per lesson, without touching the standard list.
+// It never raises a price: when the standard price is already lower, the standard price stays.
+const MPN_PILOT = Object.assign({ enabled: false, pricePence: 2000, from: '', until: '' }, MPN_SETTINGS.pilot || {});
+const mpnPilotOn = () => {
+  if (!MPN_PILOT.enabled) return false;
+  const now = Date.now();
+  if (MPN_PILOT.from && now < Date.parse(MPN_PILOT.from)) return false;
+  if (MPN_PILOT.until && now > Date.parse(MPN_PILOT.until)) return false;
+  return true;
+};
+const mpnPilotPrice = (stdPence) => (mpnPilotOn() && MPN_PILOT.pricePence < stdPence ? MPN_PILOT.pricePence : stdPence);
+const mpnGbp = (pence) => '£' + (pence % 100 ? (pence / 100).toFixed(2) : String(pence / 100));
 // Kit (ConvertKit) form IDs. Paste the IDs of your Kit forms here (see README-SETUP.md).
 const MPN_KIT = { host: 'https://app.kit.com', launchFormId: '10106305', newsletterFormId: '10108623' };
 const mpnKitSubscribe = async (formId, email) => {
@@ -36,6 +50,32 @@ document.addEventListener('DOMContentLoaded', () => {
     a.href = url;
     if (/^https?:/.test(url)) a.rel = 'noopener noreferrer'; else a.removeAttribute('rel');
   });
+
+  /* ---------- Pilot price: show it on every [data-price] (standard price in pence) ---------- */
+  if (mpnPilotOn()){
+    document.querySelectorAll('[data-price]').forEach(el => {
+      const std = Number(el.dataset.price);
+      const now = mpnPilotPrice(std);
+      if (now === std) return;
+      el.classList.add('is-pilot');
+      const fmt = ['p-one', 'p-group'].find(c => el.classList.contains(c));
+      if (!fmt){ el.innerHTML = `${mpnGbp(now)}<em class="pilot-std">Standard ${mpnGbp(std)}</em>`; return; }
+      // package cards: keep "/ lesson" next to the price, standard price on its own line below
+      el.textContent = mpnGbp(now);
+      const line = el.closest('.plan-price');
+      let note = line.nextElementSibling;
+      if (!note || !note.classList.contains('pilot-std-line')){
+        note = document.createElement('p');
+        note.className = 'pilot-std-line';
+        line.after(note);
+      }
+      note.insertAdjacentHTML('beforeend', `<span class="${fmt}">Standard ${mpnGbp(std)}</span>`);
+    });
+    document.querySelectorAll('[data-pilot-banner]').forEach(el => {
+      el.textContent = MPN_PILOT.note || `Pilot price: ${mpnGbp(MPN_PILOT.pricePence)} per person, per lesson — one-to-one and group, for a limited time.`;
+      el.hidden = false;
+    });
+  }
 
 
 
@@ -193,22 +233,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const planSummary = document.getElementById('planSummary');
   if (planSummary){
     const PLANS = {
-      start: { name: 'START', range: '8–12 lessons', opts: ['8 lessons · 2 a week', '12 lessons · 3 a week'], one: '£29.99', group: '£24.99' },
-      progress: { name: 'PROGRESS', range: '24–36 lessons', opts: ['24 lessons · 2 a week', '36 lessons · 3 a week'], one: '£27.99', group: '£22.99' },
-      mastery: { name: 'MASTERY', range: '48–72 lessons', opts: ['48 lessons · 2 a week', '72 lessons · 3 a week'], one: '£24.99', group: '£19.99' }
+      start: { name: 'START', range: '4 weeks · 8–12 lessons', opts: ['8 lessons · 2 a week', '12 lessons · 3 a week'], one: 2999, group: 2499 },
+      progress: { name: 'PROGRESS', range: '12 weeks · 24–36 lessons', opts: ['24 lessons · 2 a week', '36 lessons · 3 a week'], one: 2799, group: 2299 },
+      mastery: { name: 'MASTERY', range: '24 weeks · 48–72 lessons', opts: ['48 lessons · 2 a week', '72 lessons · 3 a week'], one: 2499, group: 1999 },
+      trial: { name: 'TRIAL LESSON', range: '40 minutes · one-to-one', optsLabel: 'Includes', opts: ['A first assessment of your level', 'A short note on your recommended path'], one: 1999, single: true, noPilot: true,
+               note: 'No package needed. A reduced first lesson to meet your tutor before you choose a plan.' },
+      single: { name: 'SINGLE LESSON', range: '60 minutes · one-to-one', optsLabel: 'Includes', opts: ['One live lesson with your tutor', 'No package or subscription'], one: 3499, single: true,
+                note: 'Pay as you go: buy one lesson whenever you need it.' }
     };
     const q = new URLSearchParams(window.location.search);
     const key = PLANS[q.get('plan')] ? q.get('plan') : 'progress';
-    const format = q.get('format') === 'group' ? 'group' : 'one';
-    const subject = q.get('subject') === 'Spanish' ? 'Spanish' : q.get('subject') === 'Italian' ? 'Italian' : 'Italian / Spanish';
     const p = PLANS[key];
+    const format = !p.single && q.get('format') === 'group' ? 'group' : 'one';
+    const subject = q.get('subject') === 'Spanish' ? 'Spanish' : q.get('subject') === 'Italian' ? 'Italian' : 'Italian / Spanish';
+    const std = p[format];
+    const price = p.noPilot ? std : mpnPilotPrice(std);
     document.getElementById('psName').textContent = p.name;
     document.getElementById('psRange').textContent = p.range;
+    document.getElementById('psOptsLabel').textContent = p.optsLabel || 'Two options';
     document.getElementById('psOpts').textContent = p.opts.join('\n');
-    document.getElementById('psPrice').textContent = p[format];
+    document.getElementById('psPrice').textContent = mpnGbp(price);
+    const stdEl = document.getElementById('psStd');
+    stdEl.hidden = price === std;
+    stdEl.textContent = `Standard price ${mpnGbp(std)} — pilot price for a limited time`;
     document.getElementById('psLang').textContent = subject;
     document.getElementById('psFormat').textContent = format === 'group' ? 'Group' : 'One-to-one';
     document.getElementById('psGroupNote').hidden = format !== 'group';
+    document.getElementById('psTokens').textContent = p.single ? '1 lesson' : '1 token = 1 lesson';
+    document.getElementById('psNote').textContent = p.note || 'Unused tokens remain valid for 30 days after your plan ends.';
+    if (p.single){
+      document.querySelector('.plan-hero h1').innerHTML = `Log in to <em>book your ${key === 'trial' ? 'trial' : 'lesson'}</em>`;
+      document.getElementById('psStep2').textContent = `Once you are logged in, buy your ${key === 'trial' ? 'trial lesson' : 'single lesson'} there — no package needed.`;
+    }
     const params = `plan=${key}&format=${format}` + (subject === 'Italian / Spanish' ? '' : `&subject=${subject}`);
     document.getElementById('psLogin').href = mpnOpen() ? `${MPN_PLATFORM.login}?${params}` : 'launch.html';
     document.getElementById('psSignup').href = mpnOpen() ? `${MPN_PLATFORM.signup}?${params}` : 'launch.html';

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://use.typekit.net/tyk2elt.css">
 <link rel="stylesheet" href="css/style.css?v=21">
-<link rel="stylesheet" href="css/pages.css?v=76">
+<link rel="stylesheet" href="css/pages.css?v=78">
 </head>
 <body>
 
@@ -67,14 +67,15 @@
         <h2 id="psName">PROGRESS</h2>
         <p class="ps-range" id="psRange">24–36 lessons</p>
         <p class="ps-price"><span id="psPrice">£27.99</span><small> / lesson<span id="psGroupNote" hidden> per student</span></small></p>
+        <p class="ps-std" id="psStd" hidden></p>
         <ul class="ps-meta">
           <li><span>Language</span><strong id="psLang">Italian</strong></li>
           <li><span>Type</span><strong>Freestyle</strong></li>
           <li><span>Format</span><strong id="psFormat">One-to-one</strong></li>
-          <li><span>Tokens</span><strong>1 token = 1 lesson</strong></li>
-          <li class="ps-opts"><span>Two options</span><strong id="psOpts"></strong></li>
+          <li><span>Tokens</span><strong id="psTokens">1 token = 1 lesson</strong></li>
+          <li class="ps-opts"><span id="psOptsLabel">Two options</span><strong id="psOpts"></strong></li>
         </ul>
-        <p class="ps-note">Unused tokens remain valid for 30 days after your plan ends.</p>
+        <p class="ps-note" id="psNote">Unused tokens remain valid for 30 days after your plan ends.</p>
         <a href="pricing.html#packages" class="ps-change" id="psChange">Change plan</a>
       </aside>
 
@@ -82,7 +83,7 @@
         <h2 class="plan-steps-title">How buying <em class="italic">works</em></h2>
         <ol class="buy-steps">
           <li><span class="bs-num">1</span><div><h3>Log in to the platform</h3><p>Use your MPN account. New here? Creating an account is free and takes less than a minute.</p></div></li>
-          <li><span class="bs-num">2</span><div><h3>Buy your plan inside the platform</h3><p>Once you are logged in, choose your plan and pay there. Your tokens are added directly to your account.</p></div></li>
+          <li><span class="bs-num">2</span><div><h3>Buy your plan inside the platform</h3><p id="psStep2">Once you are logged in, choose your plan and pay there. Your tokens are added directly to your account.</p></div></li>
           <li><span class="bs-num">3</span><div><h3>Book your lessons with tokens</h3><p>Pick your tutor, choose an available date and time, and use one token per lesson.</p></div></li>
         </ol>
         <div class="plan-actions">
@@ -135,7 +136,7 @@
             <li><a href="how-to-start.html">How it works</a></li>
             <li><a href="pricing.html">Pricing</a></li>
             <li><a href="contacts.html#faq">How tokens work</a></li>
-            <li><a href="students.html#find-tutor">Find a tutor</a></li>
+            <li><a href="students.html#find-tutor">Find your ideal tutor</a></li>
             <li><a href="freestyle.html">Freestyle lessons</a></li>
             <li><a href="gcse.html">GCSE lessons</a></li>
             <li><a href="a-level.html">A-level lessons</a></li>
@@ -159,6 +160,7 @@
             <li><a href="about-us.html">About us</a></li>
             <li><a href="contacts.html">Contact us</a></li>
             <li><a href="our-values.html">Our values</a></li>
+            <li><a href="blog/">Blog</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -183,6 +185,7 @@
   </div>
 </footer>
 
-<script src="js/script.js?v=98"></script>
+<script src="js/site-settings.js?v=1"></script>
+<script src="js/script.js?v=99"></script>
 </body>
 </html>
