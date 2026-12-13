@@ -3,6 +3,9 @@
   "installCommand": "npm install --no-audit --no-fund",
   "buildCommand": "node tools/build.mjs",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/launch.html", "destination": "https://platform.mpn-agency.com/sign-up", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/admin/(.*)",

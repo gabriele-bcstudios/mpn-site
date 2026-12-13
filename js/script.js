@@ -236,9 +236,13 @@ document.addEventListener('DOMContentLoaded', () => {
       start: { name: 'START', range: '4 weeks · 8–12 lessons', opts: ['8 lessons · 2 a week', '12 lessons · 3 a week'], one: 2999, group: 2499 },
       progress: { name: 'PROGRESS', range: '12 weeks · 24–36 lessons', opts: ['24 lessons · 2 a week', '36 lessons · 3 a week'], one: 2799, group: 2299 },
       mastery: { name: 'MASTERY', range: '24 weeks · 48–72 lessons', opts: ['48 lessons · 2 a week', '72 lessons · 3 a week'], one: 2499, group: 1999 },
-      trial: { name: 'TRIAL LESSON', range: '40 minutes · one-to-one', optsLabel: 'Includes', opts: ['A first assessment of your level', 'A short note on your recommended path'], one: 1999, single: true, noPilot: true,
+      trial: { name: 'TRIAL LESSON', title: 'First <em>trial lesson</em>', docTitle: 'First trial lesson',
+               intro: 'A 40-minute, one-to-one lesson at a reduced price: meet a native tutor and try the MPN method before choosing a package. Your tutor assesses your level and sends you a short note with your recommended path. To book, log in or create your account, then pay inside the MPN platform.',
+               range: '40 minutes · one-to-one', optsLabel: 'Includes', opts: ['A first assessment of your level', 'A short note on your recommended path'], one: 1999, single: true, noPilot: true,
                note: 'No package needed. A reduced first lesson to meet your tutor before you choose a plan.' },
-      single: { name: 'SINGLE LESSON', range: '60 minutes · one-to-one', optsLabel: 'Includes', opts: ['One live lesson with your tutor', 'No package or subscription'], one: 3499, single: true,
+      single: { name: 'SINGLE LESSON', title: 'Single <em>1-to-1 lesson</em>', docTitle: 'Single 1-to-1 lesson',
+                intro: 'One live, 60-minute, one-to-one Italian or Spanish lesson with your tutor, whenever you need it. No package and no subscription: you pay for that lesson only. To book, log in or create your account, then pay inside the MPN platform.',
+                range: '60 minutes · one-to-one', optsLabel: 'Includes', opts: ['One live lesson with your tutor', 'No package or subscription'], one: 3499, single: true,
                 note: 'Pay as you go: buy one lesson whenever you need it.' }
     };
     const q = new URLSearchParams(window.location.search);
@@ -262,7 +266,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('psTokens').textContent = p.single ? '1 lesson' : '1 token = 1 lesson';
     document.getElementById('psNote').textContent = p.note || 'Unused tokens remain valid for 30 days after your plan ends.';
     if (p.single){
-      document.querySelector('.plan-hero h1').innerHTML = `Log in to <em>book your ${key === 'trial' ? 'trial' : 'lesson'}</em>`;
+      document.querySelector('.plan-hero h1').innerHTML = p.title;
+      document.querySelector('.plan-hero p').textContent = p.intro;
+      document.title = `${p.docTitle} | MPN — Making People Native`;
+      document.getElementById('psChange').textContent = 'See the packages';
       document.getElementById('psStep2').textContent = `Once you are logged in, buy your ${key === 'trial' ? 'trial lesson' : 'single lesson'} there — no package needed.`;
     }
     const params = `plan=${key}&format=${format}` + (subject === 'Italian / Spanish' ? '' : `&subject=${subject}`);

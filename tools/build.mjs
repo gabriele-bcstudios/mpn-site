@@ -248,7 +248,7 @@ ${html}
     <aside class="blog-cta">
       <h2>Learn it with a <em class="italic">native tutor</em></h2>
       <p>Live online Italian and Spanish lessons, one-to-one or in small groups, built around your goals.</p>
-      <div class="btn-row"><a class="btn btn-primary" href="pricing.html#packages">Discover packages</a><a class="btn btn-outline" href="launch.html" data-platform="match">Find your ideal tutor</a></div>
+      <div class="btn-row"><a class="btn btn-primary" href="pricing.html#packages">Discover packages</a><a class="btn btn-outline" href="https://platform.mpn-agency.com/sign-up" data-platform="match">Find your ideal tutor</a></div>
     </aside>
     ${related.length ? `<section class="blog-related"><h2>Keep <em class="italic">reading</em></h2><div class="blog-grid">${related.map(card).join('')}</div></section>` : ''}
   </article>`;
