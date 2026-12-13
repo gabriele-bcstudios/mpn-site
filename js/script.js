@@ -6,16 +6,16 @@
 // ---- Single place for the outside services ---------------------------------
 // Where "Log in / Sign up" send people once the platform is live.
 const MPN_PLATFORM = {
-  login: 'https://app.mpnagency.com/login',
-  signup: 'https://app.mpnagency.com/signup'
+  login: 'https://platform.mpn-agency.com/sign-in',
+  signup: 'https://platform.mpn-agency.com/sign-up'
 };
 // Platform launch: 2 November 2026, 00:00 UK time (GMT). Before that, every Log in /
 // Sign up button opens launch.html (countdown + email list). Afterwards they go to the platform.
 // Base URL of the booking API. Empty = same site (the Node server in /server serves both).
 const MPN_API = '';
 const MPN_LAUNCH = Date.parse('2026-11-02T00:00:00Z');
-// Set to true once the real platform URLs above are in place. Until then Log in / Sign up stay on launch.html.
-const MPN_PLATFORM_READY = false;
+// Platform is live: Log in / Sign up go to platform.mpn-agency.com.
+const MPN_PLATFORM_READY = true;
 const mpnOpen = () => MPN_PLATFORM_READY && Date.now() >= MPN_LAUNCH;
 const mpnPlatformUrl = (kind) => (mpnOpen() ? MPN_PLATFORM[kind] : 'launch.html');
 // Kit (ConvertKit) form IDs. Paste the IDs of your Kit forms here (see README-SETUP.md).
