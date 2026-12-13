@@ -17,7 +17,9 @@ const OUT = path.join(SRC, 'dist');
 const read = (rel) => fs.readFileSync(path.join(SRC, rel), 'utf8');
 const write = (rel, data) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const strip = (html) => String(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+// Text taken from HTML still carries entities: decode them so esc() does not encode them twice.
+const unesc = (s) => String(s).replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+const strip = (html) => unesc(String(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
 const warn = (msg) => console.warn('⚠ ' + msg);
 
 const settings = JSON.parse(read('content/settings.json'));
@@ -103,7 +105,7 @@ const sitemap = [];
 for (const file of fs.readdirSync(OUT).filter((f) => f.endsWith('.html'))) {
   let html = fs.readFileSync(path.join(OUT, file), 'utf8');
   const title = strip((html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || 'MPN — Making People Native');
-  const description = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+  const description = unesc((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
   if (!description) warn(`${file}: no meta description`);
   const noindex = NOINDEX.has(file);
   const blocks = [seoTags({ file, title, description, noindex })];
