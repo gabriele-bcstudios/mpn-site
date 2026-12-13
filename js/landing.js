@@ -40,6 +40,9 @@
       'pk.trialT': 'First trial lesson',
       'pk.trialP': '40 minutes, one-to-one, with a quick assessment of your level and a short note on your recommended path.',
       'pk.singleT': 'Single lesson', 'pk.singleP': '60 minutes, one-to-one, no package needed.',
+      'pk.trialCta': 'Book your trial lesson', 'pk.singleCta': 'Book a single lesson',
+      'pk.std': 'Standard {price}',
+      'pk.pilot': 'Pilot price: {price} per person, per lesson — one-to-one and group, for a limited time.',
       'pk.note': 'Prices in British pounds (GBP). Total = number of lessons × price per lesson. Group lessons are only available in packages. Unused tokens stay valid for 30 days after your plan ends.',
       'disc.h': 'See every plan <em>in detail</em>',
       'disc.p': 'Compare weekly frequency, what each package includes and how tokens work.',
@@ -96,6 +99,9 @@
       'pk.trialT': 'Erste Probestunde',
       'pk.trialP': '40 Minuten, einzeln, mit kurzer Einstufung deines Niveaus und einer kurzen Notiz zum empfohlenen Lernweg.',
       'pk.singleT': 'Einzelstunde', 'pk.singleP': '60 Minuten, einzeln, ohne Paket.',
+      'pk.trialCta': 'Probestunde buchen', 'pk.singleCta': 'Einzelstunde buchen',
+      'pk.std': 'Standard {price}',
+      'pk.pilot': 'Pilotpreis: {price} pro Person und Stunde – einzeln und in der Gruppe, für begrenzte Zeit.',
       'pk.note': 'Preise in britischen Pfund (GBP). Gesamtpreis = Anzahl der Stunden × Preis pro Stunde. Gruppenunterricht gibt es nur in Paketen. Nicht genutzte Token bleiben 30 Tage nach Ende deines Pakets gültig.',
       'disc.h': 'Alle Pakete <em>im Detail</em>',
       'disc.p': 'Vergleiche die Wochenfrequenz, die Inhalte der Pakete und die Funktionsweise der Token.',
@@ -153,6 +159,9 @@
       'pk.trialT': 'Premier cours d’essai',
       'pk.trialP': '40 minutes, en individuel, avec une première évaluation de votre niveau et une courte note sur le parcours conseillé.',
       'pk.singleT': 'Cours à l’unité', 'pk.singleP': '60 minutes, en individuel, sans forfait.',
+      'pk.trialCta': 'Réserver votre cours d’essai', 'pk.singleCta': 'Réserver un cours à l’unité',
+      'pk.std': 'Standard {price}',
+      'pk.pilot': 'Prix pilote\u00a0: {price} par personne et par cours — en individuel et en groupe, pour une durée limitée.',
       'pk.note': 'Prix en livres sterling (GBP). Total = nombre de cours × prix par cours. Les cours en groupe ne sont disponibles qu’en forfait. Les tokens non utilisés restent valables 30 jours après la fin de votre forfait.',
       'disc.h': 'Tous les forfaits <em>en détail</em>',
       'disc.p': 'Comparez la fréquence hebdomadaire, le contenu de chaque forfait et le fonctionnement des tokens.',
@@ -210,6 +219,9 @@
       'pk.trialT': 'Primera clase de prueba',
       'pk.trialP': '40 minutos, individual, con una primera evaluación de tu nivel y una breve nota sobre el recorrido recomendado.',
       'pk.singleT': 'Clase suelta', 'pk.singleP': '60 minutos, individual, sin necesidad de paquete.',
+      'pk.trialCta': 'Reservar tu clase de prueba', 'pk.singleCta': 'Reservar una clase suelta',
+      'pk.std': 'Estándar {price}',
+      'pk.pilot': 'Precio piloto: {price} por persona y clase — individual y en grupo, por tiempo limitado.',
       'pk.note': 'Precios en libras esterlinas (GBP). Total = número de clases × precio por clase. Las clases en grupo solo están disponibles en paquetes. Los tokens no utilizados siguen siendo válidos durante 30 días tras finalizar tu paquete.',
       'disc.h': 'Todos los paquetes <em>al detalle</em>',
       'disc.p': 'Compara la frecuencia semanal, qué incluye cada paquete y cómo funcionan los tokens.',
@@ -267,6 +279,9 @@
       'pk.trialT': 'Prima lezione di prova',
       'pk.trialP': '40 minuti, individuale, con una valutazione iniziale del tuo livello e brevi note sul percorso consigliato.',
       'pk.singleT': 'Lezione singola', 'pk.singleP': '60 minuti, individuale, senza bisogno di un pacchetto.',
+      'pk.trialCta': 'Prenota la lezione di prova', 'pk.singleCta': 'Prenota una lezione singola',
+      'pk.std': 'Standard {price}',
+      'pk.pilot': 'Prezzo pilota: {price} a persona, per lezione — individuali e di gruppo, per un periodo limitato.',
       'pk.note': 'Prezzi in sterline (GBP). Totale = numero di lezioni × prezzo per lezione. Le lezioni di gruppo sono disponibili solo nei pacchetti. I token non utilizzati restano validi per 30 giorni dopo la fine del pacchetto.',
       'disc.h': 'Tutti i pacchetti <em>nel dettaglio</em>',
       'disc.p': 'Confronta la frequenza settimanale, cosa include ogni pacchetto e come funzionano i token.',
@@ -333,7 +348,7 @@
       if (q && LANGS.includes(q.toLowerCase())) return q.toLowerCase();
     } catch (e) { /* ignore */ }
     try {
-      const saved = localStorage.getItem(STORE);
+      const saved = window.mpnStore ? window.mpnStore.get(STORE, 'preferences') : null;
       if (saved && LANGS.includes(saved)) return saved;
     } catch (e) { /* storage blocked: fine */ }
     const prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
@@ -343,7 +358,7 @@
     }
     return 'en';
   };
-  const remember = (l) => { try { localStorage.setItem(STORE, l); } catch (e) { /* ignore */ } };
+  const remember = (l) => { if (window.mpnStore) window.mpnStore.set(STORE, l, 'preferences'); };
 
   /* ----------------------------------------------------------------- render */
   const applyText = () => {
@@ -372,7 +387,8 @@
     if (!box) return;
     const langName = `${t('lang.it')} / ${t('lang.es')}`;
     box.innerHTML = PLANS.map(p => {
-      const rate = p[state.format];
+      const std = p[state.format];
+      const rate = typeof mpnPilotPrice === 'function' ? mpnPilotPrice(std) : std;
       const opts = p.lessons.map((n, i) => `
           <li><b>${t('pk.lessons', { n })}</b><span>${t('pk.perweek', { n: p.perWeek[i] })}</span><em>${money(rate * n)} ${t('pk.total')}</em></li>`).join('');
       return `
@@ -381,6 +397,7 @@
         <p class="lp-plan-lang">Freestyle · ${langName}</p>
         <h3 class="lp-plan-name">${p.key.toUpperCase()} <small>${t('pk.weeks', { n: p.weeks })}</small></h3>
         <p class="lp-plan-price"><strong>${money(rate)}</strong><span>${t('pk.perlesson')}${state.format === 'group' ? ' · ' + t('pk.perstudent') : ''}</span></p>
+        ${rate !== std ? `<p class="lp-plan-std">${t('pk.std', { price: money(std) })}</p>` : ''}
         <p class="lp-plan-tag">${t('pk.tag.' + p.key)}</p>
         <ul class="lp-opts">${opts}
         </ul>
@@ -389,7 +406,11 @@
     }).join('');
     $('#lpFormatNote').textContent = t(state.format === 'group' ? 'pk.groupnote' : 'pk.onenote');
     $('#lpTrialPrice').textContent = money(TRIAL);
-    $('#lpSinglePrice').textContent = money(SINGLE);
+    const single = typeof mpnPilotPrice === 'function' ? mpnPilotPrice(SINGLE) : SINGLE;
+    $('#lpSinglePrice').innerHTML = money(single) + (single !== SINGLE ? `<small class="lp-plan-std">${t('pk.std', { price: money(SINGLE) })}</small>` : '');
+    const banner = $('#lpPilot');
+    const pilotOn = typeof mpnPilotOn === 'function' && mpnPilotOn();
+    if (banner) { banner.hidden = !pilotOn; if (pilotOn) banner.textContent = t('pk.pilot', { price: money(MPN_PILOT.pricePence) }); }
     updateDots();
   };
 

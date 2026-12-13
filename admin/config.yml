@@ -1,0 +1,81 @@
+# MPN admin panel (Decap CMS). Opened at /admin/ on the live site.
+# Every change becomes a commit (or a pull request while it is a draft) on GitHub;
+# Vercel rebuilds the site automatically when it lands on main.
+backend:
+  name: github
+  repo: gabriele-bcstudios/mpn-site
+  branch: main
+  auth_endpoint: api/auth          # base_url is set to the site address in admin/start.js
+  commit_messages:
+    create: 'Create {{collection}} “{{slug}}”'
+    update: 'Update {{collection}} “{{slug}}”'
+    delete: 'Delete {{collection}} “{{slug}}”'
+    uploadMedia: 'Upload “{{path}}”'
+    deleteMedia: 'Delete “{{path}}”'
+
+# Draft → In review → Ready: each article is a pull request until it is published.
+publish_mode: editorial_workflow
+
+site_url: https://mpn-agency.com
+logo_url: /assets/logo/mpn-logo-full.svg
+media_folder: assets/blog
+public_folder: /assets/blog
+
+collections:
+  - name: blog
+    label: Blog articles
+    label_singular: Article
+    description: "SEO articles. Read AGENTS.md in the repository before writing: tone, facts and SEO rules."
+    folder: content/blog
+    create: true
+    extension: md
+    format: json-frontmatter
+    slug: "{{slug}}"
+    preview_path: "blog/{{slug}}.html"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title, category]
+    fields:
+      - { name: title, label: "Title (H1, about 40–60 characters)", widget: string }
+      - { name: seoTitle, label: "SEO title (optional, if different from the title)", widget: string, required: false }
+      - { name: description, label: "Meta description (120–160 characters)", widget: text }
+      - { name: date, label: "Publication date", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+      - { name: updated, label: "Last significant update (optional)", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false }
+      - { name: author, label: Author, widget: string, default: "MPN team" }
+      - name: category
+        label: Category
+        widget: select
+        options: ["Learning tips", "Italian", "Spanish", "Grammar", "Conversation", "Travel & culture", "Exams (GCSE & A-level)", "Living abroad", "MPN news"]
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: keyword, label: "Main keyword (one search query)", widget: string }
+      - { name: cover, label: "Cover image (1600×900, optional)", widget: image, required: false }
+      - { name: coverAlt, label: "Cover image description (alt text)", widget: string, required: false }
+      - name: faq
+        label: "FAQ at the end (optional, 3–5 questions)"
+        widget: list
+        required: false
+        fields:
+          - { name: question, label: Question, widget: string }
+          - { name: answer, label: Answer, widget: text }
+      - { name: draft, label: "Hide from the site", widget: boolean, default: false }
+      - { name: body, label: "Article (use ## for sections, never #)", widget: markdown }
+
+  - name: settings
+    label: Site settings
+    editor: { preview: false }
+    files:
+      - name: settings
+        label: Settings and pilot price
+        file: content/settings.json
+        format: json
+        fields:
+          - { name: siteUrl, label: "Public site address (https://…)", widget: string }
+          - { name: googleSiteVerification, label: "Google Search Console verification code (optional)", widget: string, required: false }
+          - name: pilot
+            label: Pilot price
+            widget: object
+            fields:
+              - { name: enabled, label: "Pilot price active", widget: boolean, default: false }
+              - { name: pricePence, label: "Pilot price per person, per lesson, in pence (2000 = £20)", widget: number, value_type: int, default: 2000 }
+              - { name: from, label: "Start (optional, UK time)", widget: datetime, required: false }
+              - { name: until, label: "End (optional, UK time)", widget: datetime, required: false }
+              - { name: note, label: "Banner text (optional; empty = default text)", widget: string, required: false }
